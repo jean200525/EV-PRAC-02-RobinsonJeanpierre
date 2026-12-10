@@ -1,35 +1,29 @@
 # EV-PRAC-02 — Evaluación parcial de las unidades I y II
 
-**Asignatura:** Ingeniería de Requerimientos (ISR-401)  
-**Estudiante:** Robinson Jean Pierre  
-**Paralelo:** B  
+**Asignatura:** Ingeniería de Requerimientos (ISR-401)
+**Estudiante:** Robinson Espinoza Jean Pierre
+**Paralelo:** B
 **Fecha:** 09/12/2026
 
-## Contenido del repositorio
+## Contenido
 
-- `EV-PRAC-02/main.tex`: transcripción fiel de la prueba práctica escrita.
+- `EV-PRAC-02/main.tex`: transcripción de la prueba escrita.
 - `EV-PRAC-02/main.pdf`: PDF generado desde `main.tex`.
-- `EV-PRAC-02/evidencias/`: fotografías de las hojas originales tomadas antes de entregar.
+- `EV-PRAC-02/evidencias/`: fotografías de las hojas originales.
 
 ## Compilación
 
-**Requisito:** MiKTeX / TeX Live con `pdflatex` instalado.
+Requisito: TeX Live o MiKTeX con `pdflatex` y soporte de español para `babel` (en Debian/Ubuntu, `texlive-lang-spanish`).
 
-**Archivo principal:** `EV-PRAC-02/main.tex`
-
-**Comando (desde la carpeta `EV-PRAC-02`):**
-
-```bash
-pdflatex -interaction=nonstopmode main.tex
-```
-
-Se puede ejecutar una segunda vez para asegurar que el documento quede estable:
+Desde la carpeta `EV-PRAC-02`, ejecutar dos veces:
 
 ```bash
 pdflatex -interaction=nonstopmode main.tex
 pdflatex -interaction=nonstopmode main.tex
 ```
 
-**Dependencias LaTeX usadas:** `inputenc`, `fontenc`, `babel` (spanish), `geometry`, `longtable`, `booktabs`, `array`, `pdflscape`, `multirow`, `amsmath`.
+Archivo principal: `main.tex`. Paquetes: `inputenc`, `fontenc`, `babel`, `geometry`, `longtable`, `array`.
 
-El PDF incluido (`EV-PRAC-02/main.pdf`) fue generado con ese mismo comando.
+## Declaración de uso de inteligencia artificial
+
+Claude (Anthropic), modelo configurado `claude-sonnet-5-5`: revisión del repositorio y transcripción de las fotografías a LaTeX después de la prueba. Verificación: comparación con las fotografías de `evidencias/`.
