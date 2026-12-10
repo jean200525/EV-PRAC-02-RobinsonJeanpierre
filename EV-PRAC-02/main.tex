@@ -2,223 +2,140 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[spanish]{babel}
-\usepackage{geometry}
-\usepackage{longtable}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{pdflscape}
-\usepackage{multirow}
-\usepackage{amsmath}
-\geometry{margin=2cm}
-
+\usepackage[margin=2cm]{geometry}
+\usepackage{longtable,array}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\cortado}{\textit{[cortado en la foto]}}
+\newcommand{\sobre}{\textit{[sobrescrito]}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \begin{document}
+\textit{Nota de transcripción: se copia el texto de las hojas sin corregirlo. Lo que va en cursiva entre corchetes no está en las hojas; indica partes cortadas o sobrescritas.}
 
-\begin{center}
-\textbf{EV-PRAC-02 --- Parte P}\\
-Ingenier\'ia de Requerimientos (ISR-401)\\
-Paralelo B\\
-Robinson Jean Pierre
-\end{center}
+\begin{center}EV-PRAC-02 - SUM\end{center}
+Nombre: Robinson Espinoza Jean pierre
 
-\section*{T1. Clasificaci\'on}
+Curso: 4 Software ``B''
 
-\begin{longtable}{|p{1.2cm}|p{2.8cm}|p{4.2cm}|p{7.2cm}|}
-\hline
-\textbf{ID} & \textbf{Tipo} & \textbf{Caracter\'istica / subcaracter\'istica (ISO/IEC 25010:2023)} & \textbf{Justificaci\'on} \\
-\hline
-R01 & Funcional & --- & El sistema debe registrar la entrega con la lectura del c\'odigo de receta y la c\'edula. \\
-\hline
-R02 & Requisito de dominio & --- & Proviene de la normativa sanitaria nacional sobre psicotr\'opicos y estupefacientes; el sistema solo debe respetarla. \\
-\hline
-R03 & No funcional & Eficiencia de desempe\~no \textperiodcentered{} comportamiento temporal y capacidad & Meta cuantificada: menos de 60 s en el 95 \% de los casos con 3 puestos simult\'aneos. \\
-\hline
-R04 & No funcional & Compatibilidad \textperiodcentered{} interoperabilidad & Exige intercambio de datos con el servicio web existente de afiliaci\'on zonal. Tiene un matiz de restricci\'on (el medio ya est\'a fijado). \\
-\hline
-R05 & No funcional & Capacidad de interacci\'on \textperiodcentered{} aprendizabilidad (y asistencia al usuario) & Mide qu\'e tan r\'apido aprende una auxiliar sin capacitaci\'on: primera entrega en menos de 3 min con ayuda en pantalla. \\
-\hline
-R06 & Funcional & --- & Los diagn\'osticos y la medicaci\'on deben estar cifrados y solo ser accesibles para el personal autorizado, conforme a la LOPDP. \\
-\hline
-R07 & No funcional & Fiabilidad \textperiodcentered{} tolerancia a fallos (y recuperabilidad) & Sigue registrando durante cortes de hasta 8 h y recupera la consistencia al sincronizar. \\
-\hline
-R08 & Restricci\'on & --- & Obliga a usar el framework de TI zonal y su servidor; limita las opciones de dise\~no. \\
-\hline
-R09 & Restricci\'on & --- & Fecha l\'imite (31/03/2027) y tope de 12 000 USD que acotan el proyecto. \\
-\hline
-R10 & No requisito & --- & Narra c\'omo se trabaja hoy (cuaderno, cuadre manual los viernes); no pide nada al sistema, solo explica el problema. \\
-\hline
-R11 & Funcional & --- & Producir un reporte mensual de consumo por medicamento. \\
-\hline
-R12 & Funcional & --- & Emitir un aviso cuando la existencia queda bajo el m\'inimo del medicamento. \\
-\hline
-R13 & Funcional & --- & Consulta de disponibilidad por parte del paciente; lleva incrustada una soluci\'on (app nativa) que choca con R08 y R09. \\
-\hline
+\section*{T.1 Clasificación}
+\begin{longtable}{L{1cm}L{3.2cm}L{4.6cm}L{6.2cm}}
+ID & Tipo & Característica/sub ISO IEC 25010:2025 & Justificación\\
+R01 & Funcional & & El sistema debe de entregar \cortado{} la prueba con la lectura del co\cortado\\
+R02 & Requisito de dominio & & Probiene de la normativa sanit\cortado{} nacional\\
+R03 & No funcional & Eficiencia de desempeño Comportamiento temporal & Meta cuantificada: menos de 60 s\\
+R04 & No funcional & Compativilidad - interoperabilidad & Exige intercambio de datos\cortado\\
+R05 & No funcional & capacidad de interacción aprendizabididad & mide que tan rapido aprende\cortado\\
+R06 & \sobre & Seguridad - Confiabilidad & diagnostico y mediacion cifra\cortado{} y solo accesibles al personal\\
+R07 & \sobre & & sigue registrando durante cortes de hasta 8 horas\\
+R08 & Restricción & & obliga a usar el frawork de ti zonal y su servidor,\\
+R09 & Restricción & & limita las opciones de dise\cortado\\
+R10 & No requisito & & Narran como trabajan act\cortado\\
+R11 & Funcional & & Producir un reporte mensu\cortado{} de consumo\\
+R12 & Funcional & & Emitir un aviso cuando la existencia quede baja\\
+R13 & Funcional & & consulta la disponibilidad\\
 \end{longtable}
 
-\section*{T2. MoSCoW (versi\'on inicial, antes de negociar)}
-
-Se priorizan 9 requisitos del producto (R01, R02, R03, R05, R06, R07, R11, R12, R13). M\'aximo de Must: 5 (60 \% de 9 = 5,4). Esta versi\'on usa 4 Must (44,4 \%).
-
-\begin{longtable}{|p{1.2cm}|p{1.8cm}|p{12.4cm}|}
-\hline
-\textbf{ID} & \textbf{Cat.} & \textbf{Justificaci\'on con datos del caso} \\
-\hline
-R01 & Must & Sin el registro de entregas no hay sistema; puntaje 4,70 y ninguna parte vot\'o menos de 4. R02, R03, R12 dependen de \'el. \\
-\hline
-R02 & Must & Obligaci\'on de la normativa sanitaria; C: \guillemotleft no se negocia\guillemotright. Obligatoria aunque A la valore con 2. \\
-\hline
-R06 & Must & Obligaci\'on de la Ley Org\'anica de Protecci\'on de Datos Personales (C: \guillemotleft no se negocia\guillemotright); se almacenan diagn\'osticos y medicaci\'on. \\
-\hline
-R11 & Must & M no puede pedir la reposici\'on mensual a tiempo sin este reporte; M vot\'o 5 y C 4. Cumple el prop\'osito \guillemotleft apoye la reposici\'on\guillemotright. \\
-\hline
-R07 & Should & Muy valorado (A: 5; puntaje 3,90) y los cortes son semanales, pero es el mayor riesgo t\'ecnico (T) con solo 12 000 USD y unas 16 semanas disponibles (09/12/2026 a 31/03/2027). Mientras tanto se puede operar en contingencia con registro en papel y digitaci\'on al volver la conexi\'on, como hoy con el cuaderno. Sube a Must si se acota (T4). \\
-\hline
-R12 & Should & M y A votaron 4; previene faltantes entre pedidos mensuales, pero R11 ya permite pedir la reposici\'on. Requiere el inventario en el sistema y un m\'inimo por medicamento. \\
-\hline
-R03 & Should & A la necesita para los 120 pacientes de feria; aun a 60 s por entrega son 2 h de atenci\'on repartidas en 3 puestos (40 min cada uno). M vot\'o 3 y C 2. \\
-\hline
-R05 & Could & Puntaje 3,00 (M 2, C 2, T 3). Es un extra de usabilidad que no impide dispensar. \\
-\hline
-R13 & Won't & Puntaje 2,60 (el m\'as bajo): A, C y T votaron 1. Una app nativa para Android e iOS contradice R08 (TI solo mantiene aplicaciones web) y R09 (plazo y presupuesto). Adem\'as depende de inventario confiable y de conexi\'on. \\
-\hline
+\section*{T2. MoSCoW}
+\begin{longtable}{L{1cm}L{2cm}L{12.6cm}}
+ID & categoria & Justificación\\
+R1 & Must & Sin el Riesgo de entrega no Hay Sistema.\\
+R02 & Must & obligacion de la norma Sanitaria\\
+R06 & Must & obligación de la ley organica de Protección de datos\\
+R11 & Must & M no puede pedir la repocisión mensual a tiempo\\
+R07 & Should & Muy valorado por que los cortes son semanales\\
+R12 & Should & M y A votaron 4: previene faltantes entre pedidos\\
+R03 & Should & A lo necesita para los 120 pacientes\\
+R05 & could & Puntaje 3,00 (M 2, C 2, \cortado\\
+R13 & won't & puntaje 2,60 (El mas bajo) A, C y T votaron 1\\
 \end{longtable}
 
-\section*{T3. Votaci\'on ponderada}
-
-\begin{center}
-\begin{tabular}{|c|c|c|c|c|c|c|}
-\hline
-\textbf{ID} & \textbf{0,4 $\times$ M} & \textbf{0,3 $\times$ A} & \textbf{0,2 $\times$ C} & \textbf{0,1 $\times$ T} & \textbf{SUMA TOTAL} & \textbf{P} \\
-\hline
-R01 & 2,00 & 1,50 & 0,80 & 0,40 & 4,70 & 4,70 \\
-\hline
-R02 & 1,60 & 0,60 & 1,00 & 0,30 & 3,50 & 3,50 \\
-\hline
-R03 & 1,20 & 1,50 & 0,40 & 0,30 & 3,40 & 3,40 \\
-\hline
-R05 & 0,80 & 1,50 & 0,40 & 0,30 & 3,00 & 3,00 \\
-\hline
-R06 & 1,20 & 0,60 & 1,00 & 0,40 & 3,20 & 3,20 \\
-\hline
-R07 & 1,60 & 1,50 & 0,60 & 0,20 & 3,90 & 3,90 \\
-\hline
-R11 & 2,00 & 0,60 & 0,80 & 0,20 & 3,60 & 3,60 \\
-\hline
-R12 & 1,60 & 1,20 & 0,60 & 0,30 & 3,70 & 3,70 \\
-\hline
-R13 & 2,00 & 0,30 & 0,20 & 0,10 & 2,60 & 2,60 \\
-\hline
-\end{tabular}
-\end{center}
-
-\textbf{Ranking:} 1.\textsuperscript{o} R01 (4,70) \textperiodcentered{} 2.\textsuperscript{o} R07 (3,90) \textperiodcentered{} 3.\textsuperscript{o} R12 (3,70) \textperiodcentered{} 4.\textsuperscript{o} R11 (3,60) \textperiodcentered{} 5.\textsuperscript{o} R02 (3,50) \textperiodcentered{} 6.\textsuperscript{o} R03 (3,40) \textperiodcentered{} 7.\textsuperscript{o} R06 (3,20) \textperiodcentered{} 8.\textsuperscript{o} R05 (3,00) \textperiodcentered{} 9.\textsuperscript{o} R13 (2,60).
-
-\textbf{Diferencias con la tabla MoSCoW:}
-\begin{enumerate}
-\item R07 es 2.\textsuperscript{o} en puntaje pero Should en MoSCoW. La votaci\'on solo mide valor percibido; MoSCoW considera adem\'as el riesgo t\'ecnico se\~nalado por T, el presupuesto de 12 000 USD y el plazo, adem\'as de que existe una contingencia en papel.
-\item R02 (5.\textsuperscript{o}) y R06 (7.\textsuperscript{o}) son Must y est\'an por debajo de R12 y R07. Son normativa (C: \guillemotleft no se negocian\guillemotright), y los votos bajos de A (2 y 2) no pueden anularlas.
-\item R03 (3,40) supera a R06 (3,20) y a R05 (3,00), pero es Should mientras R06 es Must: la importancia legal pesa m\'as que el puntaje de valor, y R03 puede afinarse despu\'es de tener un registro funcionando.
-\end{enumerate}
-
-\section*{T4. Conflictos y negociaci\'on}
-
-\subsection*{Conflicto A \textperiodcentered{} Cumplimiento normativo frente a rapidez (R02 y R03)}
-\begin{longtable}{|p{4cm}|p{11.5cm}|}
-\hline
-\textbf{Partes y posiciones} & A (0,3): revisar receta especial y c\'edula en cada entrega la retrasa; con m\'as de un minuto \guillemotleft la fila llega a la calle\guillemotright. C (0,2): R02 y R06 \guillemotleft no se negocian: son normativa\guillemotright. \\
-\hline
-\textbf{Tipo} & De valores (para C la norma est\'a por encima de la eficiencia), con un malentendido de datos: R02 solo aplica a psicotr\'opicos y estupefacientes. \\
-\hline
-\textbf{Resoluci\'on} & Win-win. Se acepta la regla de C sin discusi\'on y se reduce el esfuerzo de A: el sistema marca en el cat\'alogo los medicamentos controlados y solo en ellos exige receta especial vigente (verificada por c\'odigo); la c\'edula se lee una sola vez para R01. A gana: sin revisi\'on adicional en entregas comunes. C gana: control completo y registrado de los controlados. A cede: acepta un paso obligatorio extra en controlados. C cede: acepta que el tiempo de R03 (P95) se mida sobre las entregas comunes y los controlados se midan aparte. \\
-\hline
-\textbf{Efecto en MoSCoW} & R02 sigue Must (solo controlados); R03 sigue Should con criterio de medici\'on aclarado. \\
-\hline
-\end{longtable}
-
-\subsection*{Conflicto B \textperiodcentered{} App m\'ovil nativa frente a plataforma, plazo y presupuesto (R13 con R08 y R09)}
-\begin{longtable}{|p{4cm}|p{11.5cm}|}
-\hline
-\textbf{Partes y posiciones} & M (0,4): quiere la app m\'ovil (R13) en esta versi\'on porque los pacientes viajan dos horas en vano. T (0,1): solo mantiene aplicaciones web; una app nativa para dos plataformas no cabe en plazo ni presupuesto. \\
-\hline
-\textbf{Tipo} & Estructural (l\'imites de recursos, plataforma y tiempo). \\
-\hline
-\textbf{Resoluci\'on} & Compromiso por fases (priorizaci\'on). M no obtiene todo ahora, pero se le garantiza R11 en esta versi\'on y se programa para la versi\'on 2 una consulta de disponibilidad web adaptable a m\'ovil de solo lectura, sin datos de pacientes, en el framework de TI (R08). M cede: app nativa y consulta m\'ovil en la primera entrega; gana: compromiso fechado de la consulta y R11 asegurado. T cede: acepta incluirla en el plan de la versi\'on 2; gana: evita el riesgo de la app nativa. Se usa priorizaci\'on porque el presupuesto de 12 000 USD no alcanza para todo y R13 es el menos votado (2,60). \\
-\hline
-\textbf{Efecto en MoSCoW} & R13 se mantiene como Won't en esta versi\'on (nativa descartada; consulta web programada para la versi\'on 2). \\
-\hline
-\end{longtable}
-
-\subsection*{Conflicto C \textperiodcentered{} Operaci\'on sin conexi\'on frente a riesgo t\'ecnico (R07 con R08 y R09)}
-\begin{longtable}{|p{4cm}|p{11.5cm}|}
-\hline
-\textbf{Partes y posiciones} & A: luz e internet se van casi todas las semanas. T: la sincronizaci\'on sin conexi\'on es lo de mayor riesgo t\'ecnico. \\
-\hline
-\textbf{Tipo} & De intereses (necesidad operativa frente a riesgo y costo). \\
-\hline
-\textbf{Resoluci\'on} & Compromiso. R07 se limita a registrar entregas sin conexi\'on (R01), con copia local de pacientes afiliados (R04) y existencias, y sincronizaci\'on al volver la red; reportes y avisos exigen conexi\'on. Se hace una prueba t\'ecnica al inicio del proyecto. A cede: el modo sin conexi\'on completo. T cede: acepta el alcance m\'inimo como obligatorio. Con riesgo acotado, R07 sube a Must. \\
-\hline
-\textbf{Efecto en MoSCoW} & R07 pasa de Should a Must (alcance m\'inimo): ahora hay 5 Must de 9 (55,6 \%), dentro del 60 \%. \\
-\hline
-\end{longtable}
-
-\subsection*{Conflicto D \textperiodcentered{} Competencia por el presupuesto entre R13 y R03/R07 (M frente a A)}
-\begin{longtable}{|p{4cm}|p{11.5cm}|}
-\hline
-\textbf{Partes y posiciones} & M vot\'o R13 con 5 y R03 con 3; A vot\'o R13 con 1, R03 con 5 y R07 con 5. Con 12 000 USD no se financia todo. \\
-\hline
-\textbf{Tipo} & De intereses (cada una defiende lo que m\'as le sirve). \\
-\hline
-\textbf{Resoluci\'on} & Priorizaci\'on con criterio objetivo. Se usa el puntaje ponderado: R07 (3,90) y R03 (3,40) superan a R13 (2,60) aunque M pese 0,4, porque otros tres interesados la valoran poco. M conserva R11 como Must. \\
-\hline
-\textbf{Efecto en MoSCoW} & Confirma R13 como Won't y a R03 como Should. \\
-\hline
-\end{longtable}
-
-\subsection*{Tabla MoSCoW final}
-
-\begin{tabular}{|p{3.5cm}|p{5cm}|p{6.5cm}|}
-\hline
-\textbf{Categor\'ia} & \textbf{Requisitos} & \textbf{Observaci\'on} \\
-\hline
-Must & R01, R02, R06, R07, R11 & R07 con alcance m\'inimo; R02 solo en controlados. \\
-\hline
-Should & R03, R12 & R03 se mide con el pico de 120 pacientes. \\
-\hline
-Could & R05 & Ayuda en pantalla si sobra tiempo. \\
-\hline
-Won't (esta versi\'on) & R13 & La consulta web m\'ovil queda para la versi\'on 2. \\
-\hline
+\section*{T3. Votacion ponderada}
+\begin{tabular}{llllll}
+ID & $0,4\times M$ & $0,3\times A$ & $0,2\times C$ & $0,1\times T$ & P\\
+R01 & 2,00 & 1,50 & 0,80 & 0,40 & 4,70\\
+R02 & 1,60 & 0,60 & 1,00 & 0,30 & 3,50\\
+R03 & 1,20 & 1,50 & 0,40 & 0,30 & 3,40\\
+R05 & 0,80 & 1,50 & 0,40 & 0,30 & 3,00\\
+R06 & 1,20 & 0,60 & 1,00 & 0,40 & 3,20\\
+R07 & 1,60 & 1,50 & 0,60 & 0,20 & 3,90\\
+R11 & 2,00 & 0,60 & 0,80 & 0,20 & 3,60\\
+R12 & 1,60 & 1,20 & 0,60 & 0,30 & 3,70\\
+R13 & 2,00 & 0,30 & 0,20 & 0,10 & 2,60\\
 \end{tabular}
 
-\vspace{0.3cm}
-Capacidad: 5 Must de 9 requisitos priorizados = 55,6 \%, que respeta el l\'imite del 60 \%.
+Ranking 1° R01, 2° R07, 3° R12, 4° R11, 5° R02, 6° R03 7° R06, 8° R05, 9° R13.
 
-\section*{Cuadro completo con el procedimiento (votaci\'on ponderada)}
+Diferencias con la tabla MOSCOW
 
-\begin{center}
-\small
-\begin{tabular}{|c|p{2.2cm}|p{2.2cm}|p{2.2cm}|p{2.2cm}|p{3cm}|c|}
-\hline
-\textbf{ID} & \textbf{0,4 $\times$ M} & \textbf{0,3 $\times$ A} & \textbf{0,2 $\times$ C} & \textbf{0,1 $\times$ T} & \textbf{Suma completa} & \textbf{P} \\
-\hline
-R01 & 0,4 $\times$ 5 = 2,00 & 0,3 $\times$ 5 = 1,50 & 0,2 $\times$ 4 = 0,80 & 0,1 $\times$ 4 = 0,40 & 2,00 + 1,50 + 0,80 + 0,40 & 4,70 \\
-\hline
-R02 & 0,4 $\times$ 4 = 1,60 & 0,3 $\times$ 2 = 0,60 & 0,2 $\times$ 5 = 1,00 & 0,1 $\times$ 3 = 0,30 & 1,60 + 0,60 + 1,00 + 0,30 & 3,50 \\
-\hline
-R03 & 0,4 $\times$ 3 = 1,20 & 0,3 $\times$ 5 = 1,50 & 0,2 $\times$ 2 = 0,40 & 0,1 $\times$ 3 = 0,30 & 1,20 + 1,50 + 0,40 + 0,30 & 3,40 \\
-\hline
-R05 & 0,4 $\times$ 2 = 0,80 & 0,3 $\times$ 5 = 1,50 & 0,2 $\times$ 2 = 0,40 & 0,1 $\times$ 3 = 0,30 & 0,80 + 1,50 + 0,40 + 0,30 & 3,00 \\
-\hline
-R06 & 0,4 $\times$ 3 = 1,20 & 0,3 $\times$ 2 = 0,60 & 0,2 $\times$ 5 = 1,00 & 0,1 $\times$ 4 = 0,40 & 1,20 + 0,60 + 1,00 + 0,40 & 3,20 \\
-\hline
-R07 & 0,4 $\times$ 4 = 1,60 & 0,3 $\times$ 5 = 1,50 & 0,2 $\times$ 3 = 0,60 & 0,1 $\times$ 2 = 0,20 & 1,60 + 1,50 + 0,60 + 0,20 & 3,90 \\
-\hline
-R11 & 0,4 $\times$ 5 = 2,00 & 0,3 $\times$ 2 = 0,60 & 0,2 $\times$ 4 = 0,80 & 0,1 $\times$ 2 = 0,20 & 2,00 + 0,60 + 0,80 + 0,20 & 3,60 \\
-\hline
-R12 & 0,4 $\times$ 4 = 1,60 & 0,3 $\times$ 4 = 1,20 & 0,2 $\times$ 3 = 0,60 & 0,1 $\times$ 3 = 0,30 & 1,60 + 1,20 + 0,60 + 0,30 & 3,70 \\
-\hline
-R13 & 0,4 $\times$ 5 = 2,00 & 0,3 $\times$ 1 = 0,30 & 0,2 $\times$ 1 = 0,20 & 0,1 $\times$ 1 = 0,10 & 2,00 + 0,30 + 0,20 + 0,10 & 2,60 \\
-\hline
+1. R07 es 2° en puntaje pero should en moscow. la votación solo Mide valor preciso.
+
+2. R02 (5°) y R06 (7°) son Must y estan por debajo de R12 y R07
+
+3. R03 (3,40) Supera a R06 (3,20) pero es should
+
+\section*{T4. Conflicto y negociación}
+\textbf{Conflicto A. Cumplimiento normativo}
+
+Tipo: De valores (para C la norma esta por arriba de la eficiencia,
+
+Resolución: Win-win. Se acepta la regla C sin discuciones y se reduce el esfuerzo de A: el Sistema Marca en el Catalogo los medicamentos.
+
+Efecto en MoSCoW: R02 Sigue must (solo controlados); R03 sigue shold.
+
+\textbf{Conflilcto B - App Movil}
+
+Tipo: Estructural
+
+Resolución: Compromisos por fases (priorización
+
+Efecto en Moscow: R13 Se mantiene Como wont en esta Versión
+
+\textbf{Conflicto C operación}
+
+tipo: de interes
+
+Resolución: Compromiso. R07 se limita a registrar entregas sin Conexión (R01)
+
+Efecto Mostcow: R07 pasa de should a Must
+
+\textbf{Conflicto D. Competencia por el Presupuesto}
+
+Tipo: De intereses
+
+Resolución: Priorización con criterio objetivo. Se usa el Puntaje ponderado: R07 (3,90) y R03 (3,40) Superan a R13 aunque M pese 0,4
+
+Efecto en Mostcow: Confirma R13 como won't y R03 como shold
+
+Tabla Mostcow Final
+
+\begin{tabular}{L{2.5cm}L{4.5cm}L{8.5cm}}
+Categoria & Requisito & observación\\
+Must & R01, R02, R06, R07, R11 & R07 con alcance minimo, R02 solo controlados\\
+Should & R03, R12 & R03 se mide con el pico de 120 pacientes\\
+Could & R05 & ayuda en pantalla Sobre tiempo\\
+won't & R13 & la consulta web movil queda para la versión 2\\
 \end{tabular}
-\end{center}
 
+\section*{Hoja 5}
+\begin{minipage}[t]{0.45\textwidth}
+$0,4\times M$\\
+$0,4\times5=2,00$\\$0,4\times4=1,60$\\$0,4\times3=1,20$\\$0,4\times2=0,80$\\$0,4\times3=1,20$\\$0,4\times4=1,60$\\$0,4\times5=2,00$\\$0,4\times4=1,60$\\$0,4\times5=2,00$
+
+\medskip
+$0,3\times A$\\
+$0,3\times5=1,50$\\$0,3\times2=0,60$\\$0,3\times5=1,50$\\$0,3\times5=1,50$\\$0,3\times2=0,60$\\$0,3\times5=1,50$\\$0,3\times2=0,60$\\$0,3\times4=1,20$\\$0,3\times1=0,30$
+\end{minipage}
+\begin{minipage}[t]{0.45\textwidth}
+$0,2$\\
+$0,2\times4=0,80$\\$0,2\times5=1,00$\\$0,2\times2=0,40$\\$0,2\times2=0,40$\\$0,2\times5=1,00$\\$0,2\times3=0,60$\\$0,2\times4=0,80$\\$0,2\times3=0,60$\\$0,2\times1=0,20$
+
+\medskip
+$0,1\times T$\\
+$0,1\times4=0,40$\\$0,1\times3=0,30$\\$0,1\times3=0,30$\\$0,1\times3=0,30$\\$0,1\times4=0,40$\\$0,1\times2=0,20$\\$0,1\times2=0,20$\\$0,1\times3=0,30$\\$0,1\times1=0,10$
+\end{minipage}
+
+\vspace{1cm}
+\hrule
+\section*{Declaración de uso de inteligencia artificial (no forma parte de las hojas)}
+Herramienta: Claude (Anthropic), modelo configurado \texttt{claude-sonnet-5-5}. Uso: revisión del repositorio y transcripción de las fotografías a LaTeX después de la prueba. Verificación: comparación de esta transcripción con las fotografías de \texttt{evidencias/}.
 \end{document}
